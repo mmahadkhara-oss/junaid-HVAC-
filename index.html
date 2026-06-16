@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Junaid Cooling & Repairing Center | Lahore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ice:    #D6EEF8;
+      --sky:    #1A9DD9;
+      --deep:   #0A2540;
+      --steel:  #1C3F60;
+      --frost:  #EAF6FC;
+      --warm:   #F7FAFC;
+      --text:   #0A2540;
+      --muted:  #4A6B85;
+      --white:  #FFFFFF;
+      --green:  #25D366;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(10, 37, 64, 0.96);
+      backdrop-filter: blur(8px);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .nav-logo span { color: var(--sky); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--sky); }
+    .nav-cta {
+      background: var(--sky);
+      color: var(--white) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 4px;
+    }
+    .nav-cta:hover { background: #1585bb; color: var(--white) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--deep) 0%, var(--steel) 60%, #0d4a7a 100%);
+      display: flex; align-items: center;
+      padding: 7rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231A9DD9' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    /* animated frost rings */
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      border: 1px solid rgba(26,157,217,0.15);
+      top: -100px; right: -150px;
+      animation: pulse-ring 6s ease-in-out infinite;
+    }
+    @keyframes pulse-ring {
+      0%,100% { transform: scale(1); opacity: 0.5; }
+      50%      { transform: scale(1.08); opacity: 1; }
+    }
+
+    .hero-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+      position: relative; z-index: 2;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--sky);
+      margin-bottom: 1.25rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block;
+      width: 32px; height: 1px; background: var(--sky);
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--sky);
+    }
+    .hero-sub {
+      color: rgba(255,255,255,0.65);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      max-width: 440px;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--sky); color: var(--white);
+      padding: 0.85rem 1.75rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: #1585bb; transform: translateY(-2px); }
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--green); color: var(--white);
+      padding: 0.85rem 1.75rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-wa:hover { background: #1aab52; transform: translateY(-2px); }
+
+    /* hero right panel */
+    .hero-panel {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(26,157,217,0.2);
+      border-radius: 16px;
+      padding: 2rem;
+      backdrop-filter: blur(4px);
+    }
+    .panel-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(26,157,217,0.15);
+      border: 1px solid rgba(26,157,217,0.3);
+      color: var(--sky);
+      font-size: 0.8rem; font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+    .stars { color: #FFC107; font-size: 1.1rem; letter-spacing: 2px; }
+    .rating-line {
+      display: flex; align-items: center; gap: 1rem;
+      margin: 0.5rem 0 1.5rem;
+    }
+    .rating-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.8rem; font-weight: 800;
+      color: var(--white); line-height: 1;
+    }
+    .rating-meta { color: rgba(255,255,255,0.5); font-size: 0.8rem; }
+    .panel-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+      margin: 1.5rem 0;
+    }
+    .open-tag {
+      display: flex; align-items: center; gap: 0.6rem;
+      color: rgba(255,255,255,0.8); font-size: 0.88rem; margin-bottom: 1rem;
+    }
+    .dot-green {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #4CAF50;
+      box-shadow: 0 0 0 3px rgba(76,175,80,0.25);
+      animation: blink 1.8s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%,100% { opacity: 1; } 50% { opacity: 0.4; }
+    }
+    .contact-line {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.82rem;
+    }
+    .contact-line a {
+      color: var(--sky); text-decoration: none; font-weight: 500;
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 5rem 2rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.7rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--sky); font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800; letter-spacing: -0.025em;
+      color: var(--deep); line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      color: var(--muted); font-size: 1rem;
+      line-height: 1.7; max-width: 560px;
+    }
+
+    /* ── WHY US ── */
+    .why { background: var(--frost); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .why-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.75rem;
+      border: 1px solid rgba(26,157,217,0.12);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .why-card:hover {
+      border-color: var(--sky);
+      box-shadow: 0 8px 32px rgba(26,157,217,0.1);
+    }
+    .why-icon {
+      font-size: 2rem; margin-bottom: 1rem;
+      display: block;
+    }
+    .why-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      margin-bottom: 0.4rem; color: var(--deep);
+    }
+    .why-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+    .service-card {
+      border: 1px solid #E2EEF6;
+      border-radius: 10px;
+      padding: 1.5rem;
+      display: flex; gap: 1rem; align-items: flex-start;
+      transition: border-color 0.2s, background 0.2s;
+      cursor: default;
+    }
+    .service-card:hover {
+      border-color: var(--sky);
+      background: var(--frost);
+    }
+    .srv-icon {
+      width: 42px; height: 42px;
+      border-radius: 8px;
+      background: var(--ice);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .service-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem; font-weight: 700; color: var(--deep);
+      margin-bottom: 0.3rem;
+    }
+    .service-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── ABOUT ── */
+    .about { background: var(--deep); color: var(--white); }
+    .about .section-title { color: var(--white); }
+    .about .section-sub { color: rgba(255,255,255,0.6); max-width: 560px; }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+      margin-top: 3rem;
+    }
+    .about-stat-row {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 1.5rem; margin-top: 2.5rem;
+    }
+    .about-stat h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem; font-weight: 800; color: var(--sky);
+    }
+    .about-stat p { font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-top: 0.2rem; }
+    .about-img-block {
+      position: relative;
+    }
+    .about-img-mock {
+      background: linear-gradient(135deg, var(--steel), #0d4a7a);
+      border-radius: 16px;
+      padding: 3rem 2rem;
+      border: 1px solid rgba(26,157,217,0.2);
+      text-align: center;
+    }
+    .ac-svg { width: 100%; max-width: 220px; margin: 0 auto; display: block; }
+    .float-badge {
+      position: absolute;
+      bottom: -1rem; left: -1rem;
+      background: var(--sky);
+      color: var(--white);
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.8rem; font-weight: 600;
+      box-shadow: 0 8px 24px rgba(26,157,217,0.35);
+    }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--frost); }
+    .contact-cols {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; margin-top: 3rem; align-items: start;
+    }
+    .contact-info-list { list-style: none; margin-top: 1.5rem; }
+    .contact-info-list li {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1rem 0;
+      border-bottom: 1px solid #DDE9F3;
+    }
+    .contact-info-list li:last-child { border-bottom: none; }
+    .ci-icon {
+      width: 38px; height: 38px; flex-shrink: 0;
+      border-radius: 8px; background: var(--ice);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .ci-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+    .ci-val { font-size: 0.95rem; color: var(--deep); font-weight: 500; margin-top: 0.1rem; }
+    .ci-val a { color: var(--sky); text-decoration: none; }
+
+    .contact-card {
+      background: var(--deep);
+      border-radius: 16px;
+      padding: 2.5rem;
+      color: var(--white);
+    }
+    .contact-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem; font-weight: 800;
+      margin-bottom: 0.75rem; color: var(--white);
+    }
+    .contact-card p { color: rgba(255,255,255,0.55); font-size: 0.9rem; line-height: 1.6; margin-bottom: 2rem; }
+    .cta-stack { display: flex; flex-direction: column; gap: 0.75rem; }
+    .cta-stack a {
+      display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+      padding: 0.85rem;
+      border-radius: 8px;
+      font-weight: 600; font-size: 0.9rem;
+      text-decoration: none;
+      transition: filter 0.2s, transform 0.15s;
+    }
+    .cta-stack a:hover { filter: brightness(1.1); transform: translateY(-2px); }
+    .cta-phone { background: var(--sky); color: var(--white); }
+    .cta-whatsapp { background: var(--green); color: var(--white); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #061828;
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.8rem;
+    }
+    footer strong { color: rgba(255,255,255,0.7); }
+
+    /* ── WHATSAPP FLOAT ── */
+    .wa-float {
+      position: fixed; bottom: 1.75rem; right: 1.75rem; z-index: 200;
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--green);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .wa-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 28px rgba(37,211,102,0.6);
+    }
+    .wa-float svg { width: 28px; height: 28px; fill: white; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem; }
+      .nav-links { display: none; }
+      .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .contact-cols { grid-template-columns: 1fr; gap: 2rem; }
+      .about-img-block { order: -1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Junaid<span> Cooling</span><br><small style="font-weight:400;font-size:0.65rem;color:rgba(255,255,255,0.4)">&amp; Repairing Center</small></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <p class="hero-eyebrow">Lahore's Trusted HVAC Experts</p>
+      <h1>Keep Your Space <em>Cool</em> &amp; <em>Comfortable</em></h1>
+      <p class="hero-sub">Professional AC installation, repair, and full HVAC maintenance for homes and businesses across Lahore. Available 24 hours a day, 7 days a week.</p>
+      <div class="hero-actions">
+        <a href="tel:+923704430234" class="btn-primary">
+          📞 Call Now
+        </a>
+        <a href="https://wa.me/923704430234" target="_blank" rel="noopener" class="btn-wa">
+          💬 WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <div class="panel-badge">✅ Google Verified Business</div>
+      <div class="stars">★★★★★</div>
+      <div class="rating-line">
+        <span class="rating-num">5.0</span>
+        <div>
+          <div style="color:rgba(255,255,255,0.8);font-weight:600;font-size:0.9rem;">Perfect Rating</div>
+          <div class="rating-meta">Based on 6 Google Reviews</div>
+        </div>
+      </div>
+      <div class="panel-divider"></div>
+      <div class="open-tag"><span class="dot-green"></span> Open 24 Hours — Every Day</div>
+      <div class="contact-line">📍 Shah Jahan Street, Rifle Range Rd, Shah Taj Colony, Lahore</div>
+      <div class="panel-divider"></div>
+      <div class="contact-line">📞 <a href="tel:+923704430234">0370 4430234</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="section-inner">
+    <p class="section-label">Why Choose Us</p>
+    <h2 class="section-title">Reliability You Can<br>Count On</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="why-icon">🕐</span>
+        <h3>24/7 Availability</h3>
+        <p>We're available around the clock for emergency repairs and urgent installations — day or night.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">⭐</span>
+        <h3>5-Star Rated</h3>
+        <p>Consistently rated 5 stars on Google by satisfied customers who trust us with their comfort.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">🔧</span>
+        <h3>Expert Technicians</h3>
+        <p>Our certified team brings deep expertise in all major AC brands and HVAC systems.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">❄️</span>
+        <h3>All AC Brands</h3>
+        <p>Split units, ducted systems, ductless — we service and install every type of air conditioning unit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <p class="section-label">What We Do</p>
+    <h2 class="section-title">Complete HVAC Services</h2>
+    <p class="section-sub">From a simple tune-up to a full commercial installation, we handle every aspect of your heating, cooling, and ventilation needs.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="srv-icon">❄️</div>
+        <div>
+          <h3>AC Installation</h3>
+          <p>Expert installation of split and ductless AC units. Done right the first time.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="srv-icon">🔧</div>
+        <div>
+          <h3>AC Repair</h3>
+          <p>Fast diagnosis and repair of all AC faults — gas leaks, compressor issues, and more.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="srv-icon">🛡️</div>
+        <div>
+          <h3>AC System Maintenance</h3>
+          <p>Scheduled maintenance to keep your unit running efficiently and extend its lifespan.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="srv-icon">🔥</div>
+        <div>
+          <h3>Heating System Services</h3>
+          <p>Installation, repair, and maintenance of all heating systems for winter comfort.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="srv-icon">🌬️</div>
+        <div>
+          <h3>HVAC Duct Services</h3>
+          <p>Duct cleaning, installation, and repair to ensure proper airflow throughout your space.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="srv-icon">🌡️</div>
+        <div>
+          <h3>Thermostat Services</h3>
+          <p>Thermostat installation and repair for precise temperature control in any environment.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="srv-icon">🏠</div>
+        <div>
+          <h3>Ductless HVAC Systems</h3>
+          <p>Efficient ductless heating and cooling solutions ideal for homes without existing ductwork.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="srv-icon">🔄</div>
+        <div>
+          <h3>Full HVAC Repair &amp; Maintenance</h3>
+          <p>Comprehensive servicing of entire HVAC systems to keep your environment comfortable year-round.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <p class="section-label">About Us</p>
+        <h2 class="section-title">Specialists in Cooling &amp; Refrigeration</h2>
+        <p class="section-sub">Muhammad Junaid Cooling &amp; Repairing Center has been serving Lahore with professional HVAC and refrigeration services. Our team is specialized in all types of split air conditioner installations and air conditioning refrigeration engineering, delivering dependable results every time.</p>
+        <div class="about-stat-row">
+          <div class="about-stat">
+            <h4>5.0</h4>
+            <p>Google Rating</p>
+          </div>
+          <div class="about-stat">
+            <h4>24/7</h4>
+            <p>Availability</p>
+          </div>
+          <div class="about-stat">
+            <h4>15+</h4>
+            <p>Service Types</p>
+          </div>
+        </div>
+      </div>
+      <div class="about-img-block">
+        <div class="about-img-mock">
+          <!-- Simple AC illustration in SVG -->
+          <svg class="ac-svg" viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+            <!-- AC unit body -->
+            <rect x="20" y="40" width="200" height="80" rx="10" fill="rgba(26,157,217,0.15)" stroke="rgba(26,157,217,0.4)" stroke-width="1.5"/>
+            <!-- front grill lines -->
+            <line x1="60" y1="55" x2="60" y2="105" stroke="rgba(26,157,217,0.3)" stroke-width="1"/>
+            <line x1="80" y1="55" x2="80" y2="105" stroke="rgba(26,157,217,0.3)" stroke-width="1"/>
+            <line x1="100" y1="55" x2="100" y2="105" stroke="rgba(26,157,217,0.3)" stroke-width="1"/>
+            <line x1="120" y1="55" x2="120" y2="105" stroke="rgba(26,157,217,0.3)" stroke-width="1"/>
+            <line x1="140" y1="55" x2="140" y2="105" stroke="rgba(26,157,217,0.3)" stroke-width="1"/>
+            <line x1="160" y1="55" x2="160" y2="105" stroke="rgba(26,157,217,0.3)" stroke-width="1"/>
+            <!-- panel -->
+            <rect x="170" y="50" width="35" height="60" rx="5" fill="rgba(26,157,217,0.2)" stroke="rgba(26,157,217,0.4)" stroke-width="1"/>
+            <!-- lights -->
+            <circle cx="187" cy="68" r="4" fill="#4CAF50" opacity="0.9"/>
+            <circle cx="187" cy="82" r="4" fill="rgba(26,157,217,0.6)"/>
+            <circle cx="187" cy="96" r="4" fill="rgba(26,157,217,0.3)"/>
+            <!-- cold air waves -->
+            <path d="M30 130 Q60 120 90 130 Q120 140 150 130 Q180 120 210 130" stroke="rgba(26,157,217,0.5)" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
+            <path d="M30 142 Q60 132 90 142 Q120 152 150 142 Q180 132 210 142" stroke="rgba(26,157,217,0.3)" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
+          </svg>
+          <p style="color:rgba(255,255,255,0.4);font-size:0.75rem;margin-top:1rem;">Split AC Specialists</p>
+        </div>
+        <div class="float-badge">📍 Shah Taj Colony, Lahore</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <p class="section-label">Get in Touch</p>
+    <h2 class="section-title">Ready to Help You Today</h2>
+    <p class="section-sub">Reach out any time — we're open 24 hours. Call us, send a WhatsApp message, or visit us at our location in Lahore.</p>
+    <div class="contact-cols">
+      <div>
+        <ul class="contact-info-list">
+          <li>
+            <div class="ci-icon">📞</div>
+            <div>
+              <div class="ci-label">Phone</div>
+              <div class="ci-val"><a href="tel:+923704430234">0370 4430234</a></div>
+            </div>
+          </li>
+          <li>
+            <div class="ci-icon">💬</div>
+            <div>
+              <div class="ci-label">WhatsApp</div>
+              <div class="ci-val"><a href="https://wa.me/923704430234" target="_blank" rel="noopener">+92 370 4430234</a></div>
+            </div>
+          </li>
+          <li>
+            <div class="ci-icon">📍</div>
+            <div>
+              <div class="ci-label">Address</div>
+              <div class="ci-val">Shah Jahan Street, Rifle Range Rd,<br>Shah Taj Colony, Lahore</div>
+            </div>
+          </li>
+          <li>
+            <div class="ci-icon">🕐</div>
+            <div>
+              <div class="ci-label">Hours</div>
+              <div class="ci-val">Open 24 Hours — 7 Days a Week</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <div class="contact-card">
+          <h3>Book a Service Call</h3>
+          <p>Whether it's a quick repair, a new installation, or a scheduled maintenance visit — we're just a call or message away.</p>
+          <div class="cta-stack">
+            <a href="tel:+923704430234" class="cta-phone">📞 Call 0370 4430234</a>
+            <a href="https://wa.me/923704430234" target="_blank" rel="noopener" class="cta-whatsapp">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              WhatsApp Us
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Muhammad Junaid Cooling &amp; Repairing Center</strong></p>
+  <p style="margin-top:0.4rem">Shah Jahan Street, Rifle Range Rd, Shah Taj Colony, Lahore &nbsp;·&nbsp; <a href="tel:+923704430234" style="color:rgba(255,255,255,0.5);text-decoration:none;">0370 4430234</a></p>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/923704430234" target="_blank" rel="noopener" class="wa-float" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+</body>
+</html>
